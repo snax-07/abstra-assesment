@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Bookmark App
+
+A real-time bookmark manager built with **Next.js**, **Supabase**, and **Tailwind CSS**.
+
+## Features
+
+- **Google OAuth**: Fast and secure authentication using Supabase Auth.
+- **Private Bookmarks**: Each user has their own personal list of bookmarks enforced by Row Level Security (RLS).
+- **Real-time Sync**: Updates appear instantly across all tabs and devices without refreshing.
+- **Modern UI**: Clean, responsive design with glassmorphism effects and dark mode support.
+- **CRUD Operations**: Easily add and delete bookmarks with instant feedback.
+
+## Tech Stack
+
+- **Frontend**: Next.js 15 (App Router), React 19, Tailwind CSS
+- **Backend**: Supabase (Database, Auth, Realtime)
+- **Icons**: Lucide React
 
 ## Getting Started
 
-First, run the development server:
+### 1. Supabase Setup
+
+1. Create a new project at [supabase.com](https://supabase.com).
+2. Go to the **SQL Editor** and run the script found in `supabase/migrations/0000_create_bookmarks.sql`.
+3. Enable **Google OAuth** in Authentication > Providers:
+   - You will need a Google Cloud Project to get the Client ID and Secret.
+   - Set the Authorized Redirect URI in Google Cloud to `https://<YOUR_PROJECT_ID>.supabase.co/auth/v1/callback`.
+4. Enable **Realtime** for the `bookmarks` table:
+   - Go to Database > Replicated Tables.
+   - Toggle "Realtime" to ON for the `bookmarks` table.
+
+### 2. Environment Variables
+
+Create a `.env.local` file in the root directory:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+```
+
+### 3. Installation & Development
 
 ```bash
+# Install dependencies
+npm install
+
+# Run the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deployment on Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push your code to a GitHub repository.
+2. Link your repository to a new Vercel project.
+3. Add your environment variables in the Vercel project settings.
+4. Deploy!
 
-## Learn More
+## Known Issues & Solutions
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Realtime not working**: Ensure you have enabled the "Realtime" publication for the `bookmarks` table in the Supabase dashboard.
+- **OAuth Redirect**: Double-check that your `redirectTo` URL in `src/app/login/page.tsx` matches your Vercel deployment URL if testing in production.
